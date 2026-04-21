@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - AASTMT Room Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .stat-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .action-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .action-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
+    <!-- Modern SaaS Navigation -->
+    <nav class="bg-white/80 backdrop-blur-lg border-b border-gray-200/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">A</span>
+                    </div>
+                    <h1 class="serif-title text-xl font-semibold text-gray-900">AASTMT Room Booking</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="text-sm text-gray-600">
+                        Welcome back, <span id="userName" class="font-medium text-gray-900"></span>
+                    </div>
+                    <button onclick="logout()" class="action-button text-sm text-gray-500 hover:text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 md:px-12 py-8 space-y-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-12 fade-in">
+            <h2 class="serif-title text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                Employee Dashboard
+            </h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Manage your room booking requests and track your booking history with real-time status updates.
+            </p>
+        </div>
+
+        <!-- Premium Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <!-- Total Requests Card -->
+            <div class="stat-card glass-card rounded-2xl p-8 border border-gray-200/50 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Requests</div>
+                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-gray-900" id="totalRequests">0</div>
+                <div class="text-xs text-gray-500 mt-2">All time bookings</div>
+            </div>
+
+            <!-- Approved Requests Card -->
+            <div class="stat-card glass-card rounded-2xl p-8 border border-gray-200/50 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Approved</div>
+                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-green-600" id="approvedRequests">0</div>
+                <div class="text-xs text-gray-500 mt-2">Confirmed bookings</div>
+            </div>
+
+            <!-- Rejected Requests Card -->
+            <div class="stat-card glass-card rounded-2xl p-8 border border-gray-200/50 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Rejected</div>
+                    <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-red-600" id="rejectedRequests">0</div>
+                <div class="text-xs text-gray-500 mt-2">Declined requests</div>
+            </div>
+
+            <!-- Pending Requests Card -->
+            <div class="stat-card glass-card rounded-2xl p-8 border border-gray-200/50 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="text-sm font-medium text-gray-500 uppercase tracking-wide">Pending</div>
+                    <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                        <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-yellow-600" id="pendingRequests">0</div>
+                <div class="text-xs text-gray-500 mt-2">Awaiting review</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 fade-in">
+            <a href="booking-request.html" class="action-button bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-4 rounded-xl font-medium hover:from-blue-700 hover:to-indigo-700 flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H8"></path>
+                </svg>
+                <span>New Booking Request</span>
+            </a>
+            <a href="user-dashboard.html" class="action-button bg-white text-gray-700 px-8 py-4 rounded-xl font-medium border border-gray-200 hover:bg-gray-50 hover:border-gray-300 flex items-center justify-center space-x-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2v2a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2H9z"></path>
+                </svg>
+                <span>View My Bookings</span>
+            </a>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="glass-card rounded-2xl border border-gray-200/50 shadow-sm fade-in">
+            <div class="px-8 py-6 border-b border-gray-200/50">
+                <h3 class="text-lg font-semibold text-gray-900 flex items-center space-x-2">
+                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Recent Activity
+                </h3>
+            </div>
+            <div class="p-8">
+                <div class="text-center py-12">
+                    <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2v2a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2H9z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-medium text-gray-900 mb-2">No recent activity</h4>
+                    <p class="text-gray-600 mb-4">Your booking history will appear here once you start making requests.</p>
+                    <a href="booking-request.html" class="action-button inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H8"></path>
+                        </svg>
+                        <span>Create your first booking</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication and role
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!token || user.role !== 'employee') {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            document.getElementById('userName').textContent = user.name;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        }
+
+        // Check auth on page load
+        checkAuth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AASTMT Room Booking System - Book smarter, manage faster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .fustat-bold {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero-headline {
+            font-size: 75px;
+            line-height: 1.05;
+            letter-spacing: -2px;
+        }
+        
+        .glass-nav {
+            backdrop-filter: blur(50px);
+            background: rgba(255,255,255,0.3);
+            border: 1px solid rgba(0,0,0,0.1);
+            box-shadow: inset 0px 4px 4px 0px rgba(255,255,255,0.25);
+        }
+        
+        .glass-cta {
+            background: rgba(0,132,255,0.8);
+            backdrop-filter: blur(2px);
+            box-shadow: inset 0px 4px 4px 0px rgba(255,255,255,0.35);
+        }
+        
+        .glass-cta:hover {
+            transform: scale(1.02);
+            transition: transform 0.2s ease;
+        }
+        
+        .orb-video {
+            mix-blend-mode: screen;
+            filter: hue-rotate(-55deg) saturate(250%) brightness(1.2) contrast(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-headline {
+                font-size: 48px;
+                line-height: 1.1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white overflow-x-hidden">
+    <!-- Background Glow -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-400 rounded-full blur-3xl opacity-30"></div>
+        <div class="absolute top-20 left-20 w-80 h-80 bg-blue-500 rounded-full blur-3xl opacity-20"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10">
+        <!-- Premium Minimal Navbar -->
+        <nav class="sticky top-0 left-0 right-0 z-50 bg-white/70 backdrop-blur-md border-b border-gray-200/50">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 py-4">
+                <div class="flex items-center justify-between">
+                    <!-- Logo -->
+                    <div class="fustat-bold text-xl font-semibold tracking-tight">AASTMT</div>
+                    
+                    <!-- Navigation Links -->
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="#" class="text-sm text-gray-600 hover:text-gray-900 transition-colors duration-200">Home</a>
+                    </div>
+                    
+                    <!-- Login Button -->
+                    <button onclick="window.location.href='login.html'" class="bg-black text-white rounded-full px-5 py-2 text-sm font-medium hover:scale-105 transition-all duration-200 hover:bg-gray-800">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="max-w-[1600px] mx-auto px-6 pt-20 pb-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[600px]">
+                
+                <!-- Hero Left Content -->
+                <div class="space-y-8">
+                    <!-- Social Proof Badge -->
+                    <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 border border-gray-200">
+                        <div class="flex">
+                            <span class="text-orange-500">★</span>
+                            <span class="text-orange-500">★</span>
+                            <span class="text-orange-500">★</span>
+                            <span class="text-orange-500">★</span>
+                            <span class="text-orange-500">★</span>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">Trusted by 50+ departments at AASTMT</span>
+                    </div>
+
+                    <!-- Hero Headline -->
+                    <h1 class="fustat-bold hero-headline text-gray-900">
+                        Book smarter, manage faster
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-lg text-gray-600 leading-relaxed" style="letter-spacing: -1px;">
+                        Effortlessly manage room bookings, handle approval workflows, and optimize space utilization with our intelligent room management system.
+                    </p>
+
+                    <!-- Primary CTA -->
+                    <button onclick="window.location.href='login.html'" class="glass-cta rounded-[16px] px-8 py-4 text-white font-medium inline-flex items-center gap-3 hover:scale-105 transition-all duration-200">
+                        Book a Room Now
+                        <svg class="w-5 h-5 bg-white rounded-full p-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Hero Right - Glassy Orb -->
+                <div class="relative flex justify-center items-center">
+                    <div class="scale-125 transform">
+                        <video 
+                            class="orb-video w-full h-auto rounded-2xl"
+                            autoPlay 
+                            loop 
+                            muted 
+                            playsInline
+                            style="max-width: 500px;">
+                            <source src="https://future.co/images/homepage/glassy-orb/orb-purple.webm" type="video/webm">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trusted Departments Section -->
+        <div class="max-w-[1600px] mx-auto px-6 py-10">
+            <div class="text-center mb-8">
+                <h3 class="text-lg font-medium text-gray-600">Trusted by AASTMT Departments</h3>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4">
+                <!-- Engineering Department -->
+                <div class="department-card bg-slate-100 hover:bg-blue-600 text-slate-700 hover:text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer border border-slate-200 hover:border-blue-600 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    Engineering
+                </div>
+
+                <!-- Business Department -->
+                <div class="department-card bg-slate-100 hover:bg-emerald-600 text-slate-700 hover:text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer border border-slate-200 hover:border-emerald-600 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    Business
+                </div>
+
+                <!-- Computer Science Department -->
+                <div class="department-card bg-slate-100 hover:bg-purple-600 text-slate-700 hover:text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer border border-slate-200 hover:border-purple-600 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                    Computer Science
+                </div>
+
+                <!-- Maritime Department -->
+                <div class="department-card bg-slate-100 hover:bg-cyan-600 text-slate-700 hover:text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer border border-slate-200 hover:border-cyan-600 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path>
+                    </svg>
+                    Maritime
+                </div>
+
+                <!-- Management Department -->
+                <div class="department-card bg-slate-100 hover:bg-orange-600 text-slate-700 hover:text-white rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:scale-105 cursor-pointer border border-slate-200 hover:border-orange-600 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    Management
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add interactive feedback for department cards
+        document.querySelectorAll('.department-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Add a subtle pulse animation on click
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+                
+                // Optional: Add a ripple effect (visual feedback only)
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.borderRadius = '50%';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.pointerEvents = 'none';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                
+                const rect = this.getBoundingClientRect();
+                ripple.style.left = (e.clientX - rect.left) + 'px';
+                ripple.style.top = (e.clientY - rect.top) + 'px';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    width: 100px;
+                    height: 100px;
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

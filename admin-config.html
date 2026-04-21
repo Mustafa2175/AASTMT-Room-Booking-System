@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Configuration - AASTMT Room Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">AASTMT Admin</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700"></span>
+                    <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tab Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="border-b border-gray-200">
+            <nav class="-mb-px flex space-x-8">
+                <button onclick="showTab('rooms')" id="rooms-tab" class="tab-button border-b-2 border-blue-500 py-2 px-1 text-sm font-medium text-blue-600">
+                    Rooms Management
+                </button>
+                <button onclick="showTab('time-slots')" id="time-slots-tab" class="tab-button border-b-2 border-transparent py-2 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    Time Slots Management
+                </button>
+                <button onclick="showTab('fixed-schedule')" id="fixed-schedule-tab" class="tab-button border-b-2 border-transparent py-2 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                    Fixed Semester Schedule
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Rooms Management Tab -->
+        <div id="rooms-content" class="tab-content">
+            <div class="px-4 py-6 sm:px-0">
+                <div class="bg-white shadow rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-semibold text-gray-900">Rooms Management</h2>
+                        <button onclick="openRoomModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                            Add Room
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rooms-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Rooms will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Time Slots Management Tab -->
+        <div id="time-slots-content" class="tab-content hidden">
+            <div class="px-4 py-6 sm:px-0">
+                <div class="bg-white shadow rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-semibold text-gray-900">Time Slots Management</h2>
+                        <button onclick="openTimeSlotModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                            Add Time Slot
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Label</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Start Time</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">End Time</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="time-slots-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Time slots will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed Semester Schedule Tab -->
+        <div id="fixed-schedule-content" class="tab-content hidden">
+            <div class="px-4 py-6 sm:px-0">
+                <div class="bg-white shadow rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-semibold text-gray-900">Fixed Semester Schedule</h2>
+                        <button onclick="openFixedScheduleModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm">
+                            Add Fixed Schedule
+                        </button>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <p class="text-sm text-blue-800">
+                            <strong>Note:</strong> Fixed schedule entries will create 16 weekly booking records (one for each week of the semester) with status = confirmed.
+                        </p>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Time Slot</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Day of Week</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Weeks Created</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fixed-schedule-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Fixed schedules will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Room Modal -->
+    <div id="room-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4" id="room-modal-title">Add Room</h3>
+                <form id="room-form">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Room Name</label>
+                        <input type="text" id="room-name" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Room Type</label>
+                        <select id="room-type" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Type</option>
+                            <option value="lecture">Lecture Room</option>
+                            <option value="multipurpose">Multi-Purpose Room</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeRoomModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time Slot Modal -->
+    <div id="time-slot-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4" id="time-slot-modal-title">Add Time Slot</h3>
+                <form id="time-slot-form">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Label</label>
+                        <input type="text" id="time-slot-label" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g., 9:00 AM - 10:30 AM">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Start Time</label>
+                        <input type="time" id="time-slot-start" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">End Time</label>
+                        <input type="time" id="time-slot-end" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeTimeSlotModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Schedule Modal -->
+    <div id="fixed-schedule-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4">Add Fixed Schedule</h3>
+                <form id="fixed-schedule-form">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Room</label>
+                        <select id="fixed-schedule-room" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Room</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Time Slot</label>
+                        <select id="fixed-schedule-time-slot" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Time Slot</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Day of Week</label>
+                        <select id="fixed-schedule-day" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Day</option>
+                            <option value="1">Monday</option>
+                            <option value="2">Tuesday</option>
+                            <option value="3">Wednesday</option>
+                            <option value="4">Thursday</option>
+                            <option value="5">Friday</option>
+                            <option value="6">Saturday</option>
+                            <option value="0">Sunday</option>
+                        </select>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-blue-800">This will create 16 weekly bookings for the semester.</p>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeFixedScheduleModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Create Schedule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentEditingRoom = null;
+        let currentEditingTimeSlot = null;
+
+        // Check authentication and role
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!token || user.role !== 'admin') {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            document.getElementById('userName').textContent = user.name;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active state from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('border-blue-500', 'text-blue-600');
+                button.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-content`).classList.remove('hidden');
+            
+            // Add active state to selected tab button
+            const activeButton = document.getElementById(`${tabName}-tab`);
+            activeButton.classList.remove('border-transparent', 'text-gray-500');
+            activeButton.classList.add('border-blue-500', 'text-blue-600');
+            
+            // Load data for the selected tab
+            if (tabName === 'rooms') loadRooms();
+            if (tabName === 'time-slots') loadTimeSlots();
+            if (tabName === 'fixed-schedule') loadFixedSchedules();
+        }
+
+        // Room management
+        function openRoomModal(room = null) {
+            currentEditingRoom = room;
+            const modal = document.getElementById('room-modal');
+            const title = document.getElementById('room-modal-title');
+            const nameInput = document.getElementById('room-name');
+            const typeSelect = document.getElementById('room-type');
+            
+            if (room) {
+                title.textContent = 'Edit Room';
+                nameInput.value = room.name;
+                typeSelect.value = room.type;
+            } else {
+                title.textContent = 'Add Room';
+                nameInput.value = '';
+                typeSelect.value = '';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeRoomModal() {
+            document.getElementById('room-modal').classList.add('hidden');
+            currentEditingRoom = null;
+        }
+
+        // Time slot management
+        function openTimeSlotModal(timeSlot = null) {
+            currentEditingTimeSlot = timeSlot;
+            const modal = document.getElementById('time-slot-modal');
+            const title = document.getElementById('time-slot-modal-title');
+            const labelInput = document.getElementById('time-slot-label');
+            const startInput = document.getElementById('time-slot-start');
+            const endInput = document.getElementById('time-slot-end');
+            
+            if (timeSlot) {
+                title.textContent = 'Edit Time Slot';
+                labelInput.value = timeSlot.label;
+                startInput.value = timeSlot.start_time;
+                endInput.value = timeSlot.end_time;
+            } else {
+                title.textContent = 'Add Time Slot';
+                labelInput.value = '';
+                startInput.value = '';
+                endInput.value = '';
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeTimeSlotModal() {
+            document.getElementById('time-slot-modal').classList.add('hidden');
+            currentEditingTimeSlot = null;
+        }
+
+        // Fixed schedule management
+        function openFixedScheduleModal() {
+            document.getElementById('fixed-schedule-modal').classList.remove('hidden');
+            loadRoomsForSchedule();
+            loadTimeSlotsForSchedule();
+        }
+
+        function closeFixedScheduleModal() {
+            document.getElementById('fixed-schedule-modal').classList.add('hidden');
+        }
+
+        // API functions
+        async function apiCall(method, url, data = null) {
+            const token = localStorage.getItem('token');
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            };
+            
+            if (data) {
+                options.body = JSON.stringify(data);
+            }
+            
+            const response = await fetch(`http://localhost:3000${url}`, options);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return await response.json();
+        }
+
+        // Load functions with real API calls
+        async function loadRooms() {
+            try {
+                const rooms = await apiCall('GET', '/api/rooms');
+                const tbody = document.getElementById('rooms-table-body');
+                tbody.innerHTML = rooms.map(room => `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${room.name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${room.type === 'lecture' ? 'Lecture Room' : 'Multi-Purpose Room'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="openRoomModal(${JSON.stringify(room).replace(/"/g, '&quot;')})" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
+                            <button onclick="deleteRoom(${room.id})" class="text-red-600 hover:text-red-900">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading rooms:', error);
+                alert('Error loading rooms');
+            }
+        }
+
+        async function loadTimeSlots() {
+            try {
+                const timeSlots = await apiCall('GET', '/api/time-slots');
+                const tbody = document.getElementById('time-slots-table-body');
+                tbody.innerHTML = timeSlots.map(slot => `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${slot.label}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${slot.start_time}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${slot.end_time}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="openTimeSlotModal(${JSON.stringify(slot).replace(/"/g, '&quot;')})" class="text-indigo-600 hover:text-indigo-900 mr-3">Edit</button>
+                            <button onclick="deleteTimeSlot(${slot.id})" class="text-red-600 hover:text-red-900">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading time slots:', error);
+                alert('Error loading time slots');
+            }
+        }
+
+        async function loadFixedSchedules() {
+            try {
+                const schedules = await apiCall('GET', '/api/fixed-schedules');
+                const tbody = document.getElementById('fixed-schedule-table-body');
+                const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+                
+                tbody.innerHTML = schedules.map(schedule => `
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${schedule.room_name}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${schedule.time_slot_label}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${dayNames[schedule.day_of_week]}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${schedule.weeks_created} weeks created</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <button onclick="deleteFixedSchedule(${schedule.id})" class="text-red-600 hover:text-red-900">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading fixed schedules:', error);
+                alert('Error loading fixed schedules');
+            }
+        }
+
+        async function loadRoomsForSchedule() {
+            try {
+                const rooms = await apiCall('GET', '/api/rooms');
+                const select = document.getElementById('fixed-schedule-room');
+                select.innerHTML = '<option value="">Select Room</option>' + 
+                    rooms.map(room => `<option value="${room.id}">${room.name}</option>`).join('');
+            } catch (error) {
+                console.error('Error loading rooms for schedule:', error);
+            }
+        }
+
+        async function loadTimeSlotsForSchedule() {
+            try {
+                const timeSlots = await apiCall('GET', '/api/time-slots');
+                const select = document.getElementById('fixed-schedule-time-slot');
+                select.innerHTML = '<option value="">Select Time Slot</option>' + 
+                    timeSlots.map(slot => `<option value="${slot.id}">${slot.label}</option>`).join('');
+            } catch (error) {
+                console.error('Error loading time slots for schedule:', error);
+            }
+        }
+
+        // Real delete functions
+        async function deleteRoom(id) {
+            if (confirm('Are you sure you want to delete this room?')) {
+                try {
+                    await apiCall('DELETE', `/api/rooms/${id}`);
+                    alert('Room deleted successfully');
+                    loadRooms();
+                } catch (error) {
+                    console.error('Error deleting room:', error);
+                    alert('Error deleting room');
+                }
+            }
+        }
+
+        async function deleteTimeSlot(id) {
+            if (confirm('Are you sure you want to delete this time slot?')) {
+                try {
+                    await apiCall('DELETE', `/api/time-slots/${id}`);
+                    alert('Time slot deleted successfully');
+                    loadTimeSlots();
+                } catch (error) {
+                    console.error('Error deleting time slot:', error);
+                    alert('Error deleting time slot');
+                }
+            }
+        }
+
+        async function deleteFixedSchedule(id) {
+            if (confirm('Are you sure you want to delete this fixed schedule? This will remove all 16 weekly bookings.')) {
+                try {
+                    await apiCall('DELETE', `/api/fixed-schedules/${id}`);
+                    alert('Fixed schedule deleted successfully');
+                    loadFixedSchedules();
+                } catch (error) {
+                    console.error('Error deleting fixed schedule:', error);
+                    alert('Error deleting fixed schedule');
+                }
+            }
+        }
+
+        // Real form submissions
+        document.getElementById('room-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('room-name').value;
+            const type = document.getElementById('room-type').value;
+            
+            try {
+                if (currentEditingRoom) {
+                    await apiCall('PUT', `/api/rooms/${currentEditingRoom.id}`, { name, type });
+                    alert('Room updated successfully');
+                } else {
+                    await apiCall('POST', '/api/rooms', { name, type });
+                    alert('Room created successfully');
+                }
+                
+                closeRoomModal();
+                loadRooms();
+            } catch (error) {
+                console.error('Error saving room:', error);
+                alert('Error saving room');
+            }
+        });
+
+        document.getElementById('time-slot-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const label = document.getElementById('time-slot-label').value;
+            const start_time = document.getElementById('time-slot-start').value;
+            const end_time = document.getElementById('time-slot-end').value;
+            
+            try {
+                if (currentEditingTimeSlot) {
+                    await apiCall('PUT', `/api/time-slots/${currentEditingTimeSlot.id}`, { label, start_time, end_time });
+                    alert('Time slot updated successfully');
+                } else {
+                    await apiCall('POST', '/api/time-slots', { label, start_time, end_time });
+                    alert('Time slot created successfully');
+                }
+                
+                closeTimeSlotModal();
+                loadTimeSlots();
+            } catch (error) {
+                console.error('Error saving time slot:', error);
+                alert('Error saving time slot');
+            }
+        });
+
+        document.getElementById('fixed-schedule-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const room_id = document.getElementById('fixed-schedule-room').value;
+            const time_slot_id = document.getElementById('fixed-schedule-time-slot').value;
+            const day_of_week = document.getElementById('fixed-schedule-day').value;
+            
+            try {
+                await apiCall('POST', '/api/fixed-schedules', { room_id, time_slot_id, day_of_week });
+                alert('Fixed schedule created successfully! 16 weekly bookings have been generated.');
+                closeFixedScheduleModal();
+                loadFixedSchedules();
+            } catch (error) {
+                console.error('Error creating fixed schedule:', error);
+                alert('Error creating fixed schedule');
+            }
+        });
+
+        // Check auth on page load
+        checkAuth();
+        
+        // Load initial tab
+        showTab('rooms');
+    </script>
+</body>
+</html>

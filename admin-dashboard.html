@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AASTMT Room Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .action-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .action-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .tab-button {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6 0%, #1d4ed8 100%);
+            border-radius: 2px;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
+    <!-- Modern SaaS Navigation -->
+    <nav class="bg-white/80 backdrop-blur-lg border-b border-gray-200/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">A</span>
+                    </div>
+                    <h1 class="serif-title text-xl font-semibold text-gray-900">AASTMT Admin Dashboard</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="text-sm text-gray-600">
+                        Welcome back, <span id="userName" class="font-medium text-gray-900"></span>
+                    </div>
+                    <button onclick="logout()" class="text-sm text-gray-500 hover:text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 md:px-12 py-8 space-y-8">
+        <!-- Hero Section -->
+        <div class="text-center mb-12 fade-in">
+            <h2 class="serif-title text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                Admin Dashboard
+            </h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                Manage room bookings, approve requests, and configure system settings with powerful admin controls.
+            </p>
+        </div>
+
+        <!-- Modern Tabs -->
+        <div class="glass-card rounded-2xl border border-gray-200/50 shadow-sm fade-in">
+            <!-- Tab Navigation -->
+            <div class="flex space-x-1 border-b border-gray-200/50">
+                <button id="overview-tab" onclick="showTab('overview')" class="tab-button active px-6 py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600">
+                    Overview
+                </button>
+                <button id="actions-tab" onclick="showTab('actions')" class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent">
+                    Quick Actions
+                </button>
+                <button id="settings-tab" onclick="showTab('settings')" class="tab-button px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 border-b-2 border-transparent">
+                    System Settings
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="p-8">
+                <!-- Overview Tab -->
+                <div id="overview-content" class="tab-content">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Pending Requests Card -->
+                        <div class="action-card glass-card rounded-2xl p-8 border border-gray-200/50">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-yellow-100 rounded-xl flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900">Pending Requests</h3>
+                                        <p class="text-sm text-gray-600">Review and approve booking submissions</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <a href="admin-approvals.html" class="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700">
+                                    <span>Manage All Approvals</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- System Stats Card -->
+                        <div class="action-card glass-card rounded-2xl p-8 border border-gray-200/50">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900">System Statistics</h3>
+                                        <p class="text-sm text-gray-600">Monitor booking metrics and usage</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                                        <span class="text-sm text-gray-600">Total Bookings</span>
+                                        <span class="text-2xl font-bold text-gray-900">0</span>
+                                    </div>
+                                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                                        <span class="text-sm text-gray-600">Active Users</span>
+                                        <span class="text-2xl font-bold text-gray-900">4</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Configuration Card -->
+                        <div class="action-card glass-card rounded-2xl p-8 border border-gray-200/50">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.318c.426-1.426 1.426H3.718c-.426 0-.426.426-.426V3.718c0 .426.426.426.426.426h6.586c.426 0 .426.426.426.426.426v3.718c0 .426.426.426.426-.426.426-.426H10.825c.426 0-.426-.426-.426-.426-.426V3.718c0-.426-.426-.426-.426-.426H4.318c0 .426.426.426.426.426v3.718c0 .426.426.426.426.426H10.325z"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900">Configuration</h3>
+                                        <p class="text-sm text-gray-600">Manage rooms and time slots</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <a href="admin-config.html" class="inline-flex items-center space-x-2 text-green-600 hover:text-green-700">
+                                    <span>System Configuration</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions Tab -->
+                <div id="actions-content" class="tab-content hidden">
+                    <div class="text-center py-12">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                            <a href="admin-approvals.html" class="action-card glass-card rounded-2xl p-8 border border-gray-200/50 group">
+                                <div class="flex flex-col items-center space-y-4">
+                                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-4">
+                                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2v2a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2H9z"></path>
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-gray-900">Manage Approvals</h3>
+                                    <p class="text-gray-600">Review pending requests and approve bookings</p>
+                                </div>
+                                <div class="text-sm text-blue-600 group-hover:text-blue-700">
+                                    Access Approval System →
+                                </div>
+                            </a>
+                            <a href="admin-config.html" class="action-card glass-card rounded-2xl p-8 border border-gray-200/50 group">
+                                <div class="flex flex-col items-center space-y-4">
+                                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-4">
+                                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.318c.426-1.426 1.426H3.718c-.426 0-.426.426-.426V3.718c0 .426.426.426.426.426h6.586c.426 0 .426.426.426.426.426v3.718c0 .426.426.426.426-.426.426-.426H10.825c.426 0-.426-.426-.426-.426-.426V3.718c0-.426-.426-.426-.426-.426H4.318c0 .426.426.426.426.426v3.718c0 .426.426.426.426.426H10.325z"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-xl font-semibold text-gray-900">System Configuration</h3>
+                                <p class="text-gray-600">Manage rooms, time slots, and schedules</p>
+                            </div>
+                            <div class="text-sm text-green-600 group-hover:text-green-700">
+                                Access Configuration →
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings-content" class="tab-content hidden">
+                <div class="text-center py-12">
+                    <div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.318c.426-1.426 1.426H3.718c-.426 0-.426.426-.426V3.718c0 .426.426.426.426.426h6.586c.426 0 .426.426.426.426.426v3.718c0 .426.426.426.426-.426.426-.426H10.825c.426 0-.426-.426-.426-.426-.426V3.718c0-.426-.426-.426-.426-.426H4.318c0 .426.426.426.426.426v3.718c0 .426.426.426.426.426H10.325z"></path>
+                        </svg>
+                    </div>
+                    <h4 class="text-lg font-medium text-gray-900 mb-2">System Settings</h4>
+                    <p class="text-gray-600 mb-4">Advanced system configuration and management options will be available here.</p>
+                    <a href="admin-config.html" class="inline-flex items-center space-x-2 text-blue-600 hover:text-blue-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7"></path>
+                        </svg>
+                        <span>Go to Configuration</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication and role
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!token || user.role !== 'admin') {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            document.getElementById('userName').textContent = user.name;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active state from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active', 'text-blue-600', 'border-b-2', 'border-blue-600');
+                button.classList.add('text-gray-500', 'border-b-2', 'border-transparent');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-content`).classList.remove('hidden');
+            
+            // Add active state to selected tab button
+            const activeButton = document.getElementById(`${tabName}-tab`);
+            activeButton.classList.add('active', 'text-blue-600', 'border-b-2', 'border-blue-600');
+        }
+
+        // Check auth on page load
+        checkAuth();
+    </script>
+</body>
+</html>

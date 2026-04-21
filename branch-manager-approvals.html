@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Manager Approvals - AASTMT Room Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">AASTMT Branch Manager</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700"></span>
+                    <button onclick="logout()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <div class="px-4 py-6 sm:px-0">
+            <!-- Tab Navigation -->
+            <div class="border-b border-gray-200 mb-6">
+                <nav class="-mb-px flex space-x-8">
+                    <button onclick="showTab('pending')" id="pending-tab" class="tab-button border-b-2 border-blue-500 py-2 px-1 text-sm font-medium text-blue-600">
+                        Multi-Purpose Requests
+                    </button>
+                    <button onclick="showTab('history')" id="history-tab" class="tab-button border-b-2 border-transparent py-2 px-1 text-sm font-medium text-gray-500 hover:text-gray-700 hover:border-gray-300">
+                        Decision History
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Pending Requests Tab -->
+            <div id="pending-content" class="tab-content">
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900">Multi-Purpose Room Requests</h2>
+                        <p class="text-sm text-gray-600 mt-1">Final approval for multi-purpose room bookings forwarded by Admin</p>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Requester</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Time Slot</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Purpose</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-requests-tbody" class="bg-white divide-y divide-gray-200">
+                                <!-- Pending requests will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Decision History Tab -->
+            <div id="history-content" class="tab-content hidden">
+                <div class="bg-white shadow rounded-lg">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-xl font-semibold text-gray-900">Decision History</h2>
+                        <p class="text-sm text-gray-600 mt-1">Your previous approval and rejection decisions</p>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Requester</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Room</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Time Slot</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Purpose</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Decision</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date Decided</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-tbody" class="bg-white divide-y divide-gray-200">
+                                <!-- History will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Approval Modal -->
+    <div id="approval-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+        <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+            <div class="mt-3">
+                <h3 class="text-lg font-medium text-gray-900 mb-4" id="approval-modal-title">Approve Request</h3>
+                <form id="approval-form">
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-600 mb-2" id="approval-details">
+                            <!-- Request details will be shown here -->
+                        </p>
+                    </div>
+                    
+                    <div id="rejection-section" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Rejection Reason <span class="text-red-500">*</span></label>
+                            <textarea id="rejection-reason" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                      placeholder="Please provide a reason for rejection..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" onclick="closeApprovalModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400">Cancel</button>
+                        <button type="submit" id="approval-submit-button" class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Approve</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentRequest = null;
+        let pendingRequests = [];
+        let decisionHistory = [];
+
+        // Check authentication and role
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!token || user.role !== 'branch_manager') {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            document.getElementById('userName').textContent = user.name;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        }
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Remove active state from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('border-blue-500', 'text-blue-600');
+                button.classList.add('border-transparent', 'text-gray-500');
+            });
+            
+            // Show selected tab
+            document.getElementById(`${tabName}-content`).classList.remove('hidden');
+            
+            // Add active state to selected tab button
+            const activeButton = document.getElementById(`${tabName}-tab`);
+            activeButton.classList.remove('border-transparent', 'text-gray-500');
+            activeButton.classList.add('border-blue-500', 'text-blue-600');
+            
+            // Load data for the selected tab
+            if (tabName === 'pending') loadPendingRequests();
+            if (tabName === 'history') loadDecisionHistory();
+        }
+
+        // API functions
+        async function apiCall(method, url, data = null) {
+            const token = localStorage.getItem('token');
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                }
+            };
+            
+            if (data) {
+                options.body = JSON.stringify(data);
+            }
+            
+            const response = await fetch(`http://localhost:3000${url}`, options);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return await response.json();
+        }
+
+        // Load pending requests
+        async function loadPendingRequests() {
+            try {
+                pendingRequests = await apiCall('GET', '/api/bookings/multipurpose-pending');
+                renderPendingRequests();
+            } catch (error) {
+                console.error('Error loading pending requests:', error);
+                alert('Error loading pending requests');
+            }
+        }
+
+        // Load decision history
+        async function loadDecisionHistory() {
+            try {
+                decisionHistory = await apiCall('GET', '/api/bookings/branch-manager-history');
+                renderDecisionHistory();
+            } catch (error) {
+                console.error('Error loading decision history:', error);
+                alert('Error loading decision history');
+            }
+        }
+
+        // Render pending requests
+        function renderPendingRequests() {
+            const tbody = document.getElementById('pending-requests-tbody');
+            
+            if (pendingRequests.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-4 text-center text-gray-500">No pending multi-purpose room requests</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = pendingRequests.map(request => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${request.requester_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${request.room_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${request.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${request.time_slot_label}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500">${request.purpose}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="openApprovalModal(${JSON.stringify(request).replace(/"/g, '&quot;')}, 'approve')" class="text-green-600 hover:text-green-900 mr-3">Approve</button>
+                        <button onclick="openApprovalModal(${JSON.stringify(request).replace(/"/g, '&quot;')}, 'reject')" class="text-red-600 hover:text-red-900">Reject</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Render decision history
+        function renderDecisionHistory() {
+            const tbody = document.getElementById('history-tbody');
+            
+            if (decisionHistory.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-4 text-center text-gray-500">No decision history</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = decisionHistory.map(decision => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${decision.requester_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${decision.room_name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${decision.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${decision.time_slot_label}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500">${decision.purpose}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <span class="px-2 py-1 text-xs rounded-full ${
+                            decision.status === 'confirmed' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                        }">
+                            ${decision.status === 'confirmed' ? 'Approved' : 'Rejected'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${decision.decision_date}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Approval modal functions
+        function openApprovalModal(request, action) {
+            currentRequest = request;
+            const modal = document.getElementById('approval-modal');
+            const title = document.getElementById('approval-modal-title');
+            const details = document.getElementById('approval-details');
+            const rejectionSection = document.getElementById('rejection-section');
+            const submitButton = document.getElementById('approval-submit-button');
+            
+            if (action === 'approve') {
+                title.textContent = 'Approve Multi-Purpose Room Request';
+                rejectionSection.classList.add('hidden');
+                submitButton.textContent = 'Approve';
+                submitButton.className = 'px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700';
+            } else {
+                title.textContent = 'Reject Multi-Purpose Room Request';
+                rejectionSection.classList.remove('hidden');
+                submitButton.textContent = 'Reject';
+                submitButton.className = 'px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700';
+            }
+            
+            details.innerHTML = `
+                <strong>Requester:</strong> ${request.requester_name}<br>
+                <strong>Room:</strong> ${request.room_name}<br>
+                <strong>Date:</strong> ${request.date}<br>
+                <strong>Time:</strong> ${request.time_slot_label}<br>
+                <strong>Purpose:</strong> ${request.purpose}
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeApprovalModal() {
+            document.getElementById('approval-modal').classList.add('hidden');
+            document.getElementById('approval-form').reset();
+            currentRequest = null;
+        }
+
+        // Handle approval form submission
+        document.getElementById('approval-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const isApprove = document.getElementById('approval-submit-button').textContent === 'Approve';
+            
+            try {
+                if (isApprove) {
+                    await apiCall('POST', `/api/bookings/${currentRequest.id}/approve`);
+                    alert('Multi-purpose room request approved successfully');
+                } else {
+                    const rejectionReason = document.getElementById('rejection-reason').value;
+                    
+                    if (!rejectionReason.trim()) {
+                        alert('Rejection reason is required');
+                        return;
+                    }
+                    
+                    await apiCall('POST', `/api/bookings/${currentRequest.id}/reject`, {
+                        reason: rejectionReason
+                    });
+                    
+                    alert('Multi-purpose room request rejected successfully');
+                }
+                
+                closeApprovalModal();
+                loadPendingRequests();
+                loadDecisionHistory();
+                
+            } catch (error) {
+                console.error('Error processing approval:', error);
+                alert('Error processing approval action');
+            }
+        });
+
+        // Initialize
+        checkAuth();
+        showTab('pending');
+    </script>
+</body>
+</html>
